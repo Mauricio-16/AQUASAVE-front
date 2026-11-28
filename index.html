@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AQUASAVE | Acceso</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+</head>
+<body class="pagina-acceso">
+  <main class="acceso">
+    <section class="tarjeta">
+      <h1 class="solo-lector">AQUASAVE</h1>
+      <img src="img/logo.png" alt="Logo de AQUASAVE" class="logo">
+  
+      <div class="tabs">
+        </header>
+
+    <section class="tarjeta">
+      <div class="tabs">
+        <button type="button" class="tab activo" data-tab="login">Iniciar sesión</button>
+        <button type="button" class="tab" data-tab="registro">Registrarse</button>
+      </div>
+
+      <p id="aviso" class="aviso aviso--exito oculto"></p>
+
+      <!-- LOGIN -->
+      <form id="form-login" class="formulario" novalidate>
+        <div class="campo">
+          <label for="login-correo">Correo</label>
+          <input type="email" id="login-correo" name="correo" placeholder="tucorreo@ejemplo.com">
+          <small class="error" data-error="correo"></small>
+        </div>
+        <div class="campo">
+          <label for="login-password">Contraseña</label>
+          <input type="password" id="login-password" name="password" placeholder="********">
+          <small class="error" data-error="password"></small>
+        </div>
+        <small class="error" data-error="general"></small>
+        <button type="submit" class="boton">Entrar</button>
+      </form>
+
+      <!-- REGISTRO -->
+      <form id="form-registro" class="formulario oculto" novalidate>
+        <div class="campo">
+          <label for="reg-nombre">Nombre</label>
+          <input type="text" id="reg-nombre" name="nombre" placeholder="Tu nombre">
+          <small class="error" data-error="nombre"></small>
+        </div>
+        <div class="campo">
+          <label for="reg-correo">Correo</label>
+          <input type="email" id="reg-correo" name="correo" placeholder="tucorreo@ejemplo.com">
+          <small class="error" data-error="correo"></small>
+        </div>
+        <div class="campo">
+          <label for="reg-password">Contraseña</label>
+          <input type="password" id="reg-password" name="password" placeholder="Mínimo 6 caracteres">
+          <small class="error" data-error="password"></small>
+        </div>
+        <small class="error" data-error="general"></small>
+        <button type="submit" class="boton">Crear cuenta</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/sesion.js"></script>
+  <script src="js/services/api.js"></script>
+  <script src="js/services/auth.service.js"></script>
+  <script src="js/pages/errores.js"></script>
+  <script src="js/pages/index.page.js"></script>
+</body>
+</html>

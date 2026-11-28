@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AQUASAVE | Panel</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="barra">
+    <div class="barra__marca">
+      <img src="img/logo-icono.png" alt="Logo de AQUASAVE" class="barra__logo">
+      <strong>AQUASAVE</strong>
+    </div>
+    <div class="barra__usuario">
+      <span id="nombre-usuario"></span>
+      <button type="button" id="btn-salir" class="boton boton--borde">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <p id="mensaje-global" class="aviso aviso--error oculto"></p>
+
+    <section class="resumen">
+      <article class="resumen__tarjeta">
+        <span>Dispositivos</span>
+        <strong id="total-dispositivos">0</strong>
+      </article>
+      <article class="resumen__tarjeta">
+        <span>Litros consumidos</span>
+        <strong id="total-consumo">0</strong>
+      </article>
+      <article class="resumen__tarjeta resumen__tarjeta--destacada">
+        <span>Litros ahorrados</span>
+        <strong id="total-ahorro">0</strong>
+      </article>
+    </section>
+
+    <section class="panel">
+      <div class="panel__encabezado">
+        <h2>Dispositivos AQUASAVE</h2>
+        <button type="button" id="btn-nuevo" class="boton">+ Nuevo dispositivo</button>
+      </div>
+
+      <div class="tabla-contenedor">
+        <table>
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Zona</th>
+              <th>Estado</th>
+              <th>Base (L)</th>
+              <th>Consumo (L)</th>
+              <th>Ahorro (L)</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-dispositivos"></tbody>
+        </table>
+      </div>
+      <p id="mensaje-cargando" class="cargando">Cargando dispositivos...</p>
+      <p id="mensaje-vacio" class="vacio oculto">Aún no hay dispositivos registrados.</p>
+    </section>
+  </main>
+
+  <!-- FORMULARIO CREAR / EDITAR -->
+  <dialog id="dialogo">
+    <form id="form-dispositivo" class="formulario" novalidate>
+      <h3 id="titulo-dialogo">Nuevo dispositivo</h3>
+
+      <div class="campo">
+        <label for="nombre">Nombre</label>
+        <input type="text" id="nombre" name="nombre" placeholder="AQUASAVE 04">
+        <small class="error" data-error="nombre"></small>
+      </div>
+      <div class="campo">
+        <label for="zona">Zona</label>
+        <input type="text" id="zona" name="zona" placeholder="Bloque A, Cafetería...">
+        <small class="error" data-error="zona"></small>
+      </div>
+      <div class="campo">
+        <label for="estado">Estado</label>
+        <select id="estado" name="estado">
+          <option value="">Selecciona...</option>
+          <option value="activo">Activo</option>
+          <option value="inactivo">Inactivo</option>
+          <option value="mantenimiento">Mantenimiento</option>
+        </select>
+        <small class="error" data-error="estado"></small>
+      </div>
+      <div class="fila">
+        <div class="campo">
+          <label for="litros_base">Consumo base (L)</label>
+          <input type="number" id="litros_base" name="litros_base" min="0" step="0.1">
+          <small class="error" data-error="litros_base"></small>
+        </div>
+        <div class="campo">
+          <label for="litros_consumidos">Consumo actual (L)</label>
+          <input type="number" id="litros_consumidos" name="litros_consumidos" min="0" step="0.1">
+          <small class="error" data-error="litros_consumidos"></small>
+        </div>
+      </div>
+
+      <small class="error" data-error="general"></small>
+      <div class="acciones-dialogo">
+        <button type="button" id="btn-cancelar" class="boton boton--borde">Cancelar</button>
+        <button type="submit" id="btn-guardar" class="boton">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/config.js"></script>
+  <script src="js/sesion.js"></script>
+  <script src="js/services/api.js"></script>
+  <script src="js/services/dispositivos.service.js"></script>
+  <script src="js/pages/errores.js"></script>
+  <script src="js/pages/app.page.js"></script>
+</body>
+</html>
