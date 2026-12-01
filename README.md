@@ -27,6 +27,7 @@ que ahorran agua. Consume la API de AQUASAVE con `fetch`; `localStorage` solo gu
 
 El token se envía en el encabezado `Authorization: Bearer <token>`.
 Cuando la API responde 400, cada mensaje de error aparece debajo de su campo.
+Solo un administrador puede eliminar dispositivos; si tu usuario no lo es, la página muestra el mensaje de la API (403).
 
 ## Estructura
 ```
